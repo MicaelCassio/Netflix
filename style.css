@@ -1,0 +1,310 @@
+/* Netflix-inspired styles */
+
+/* Variáveis CSS para temas */
+:root[data-theme="dark"] {
+    --bg-color: #000; /* Fundo preto para dark mode */
+    --text-color: #fff; /* Texto branco para dark mode */
+    --border-color-hover-1: #ffd700; /* Ouro para borda no hover */
+    --border-color-hover-2: #ff69b4; /* Rosa para borda no hover */
+}
+
+:root[data-theme="light"] {
+    --bg-color: #ffffff; /* Fundo branco para light mode */
+    --text-color: #111111; /* Texto quase preto para melhor contraste */
+    --border-color-hover-1: #ff6b00; /* Orange para borda no hover */
+    --border-color-hover-2: #e91e63; /* Pink para borda no hover */
+}
+
+/* Padrão dark mode se nenhum tema for especificado */
+:root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --border-color-hover-1: #ffd700;
+    --border-color-hover-2: #ff69b4;
+}
+
+body {
+    background-color: var(--bg-color); /* Define fundo usando variável */
+    color: var(--text-color); /* Define cor do texto usando variável */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Define a fonte padrão */
+    margin: 0; /* Remove margens externas */
+    padding: 0; /* Remove espaçamento interno */
+    display: flex; /* Ativa layout flexível */
+    justify-content: center; /* Centraliza itens horizontalmente */
+    align-items: center; /* Centraliza itens verticalmente */
+    min-height: 100vh; /* Define altura mínima como 100% da viewport */
+    overflow: hidden; /* Remove barra de rolagem */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Anima a transição de cores */
+}
+
+.video-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+}
+
+.video-bg__iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 177.78vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    display: flex; /* Ativa layout flexível */
+    flex-direction: column; /* Organiza itens verticalmente (coluna) */
+    align-items: center; /* Centraliza itens horizontalmente */
+    justify-content: flex-start; /* N no topo, restão ao meio */
+    gap: 0.5rem; /* Espaço bem pequeno entre N e conteúdo */
+    text-align: center; /* Centraliza o texto */
+    width: 100%; /* Ocupa toda a largura */
+    max-width: 1200px; /* Define largura máxima */
+    padding: 1rem 20px 40px 20px; /* Padding mínimo no topo */
+    min-height: 100vh; /* Define altura mínima como 100% da viewport */
+}
+
+.netflix-logo {
+    font-size: 12rem; /* Define tamanho extra grande da fonte */
+    font-weight: 900; /* Define peso máximo (muito bold) */
+    color: #e50914; /* Cor vermelha Netflix */
+    font-family: Arial Black, bold; /* Fonte sans-serif bold */
+    text-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        0 8px 16px rgba(0, 0, 0, 0.4),
+        0 12px 24px rgba(229, 9, 20, 0.2); /* Múltiplas sombras para profundidade */
+    letter-spacing: 0.1em; /* Adiciona espaamento entre letras */
+    transition: all 0.3s ease; /* Anima todas as propriedades */
+    cursor: pointer; /* Muda o cursor para indicar interatividade */
+    transform: scale(1); /* Define escala padrão */
+}
+
+.netflix-logo:hover {
+    transform: scale(1.08); /* Aumenta tamanho em 8% sem deslocar conteúdo */
+    text-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.4),
+        0 12px 24px rgba(0, 0, 0, 0.5),
+        0 20px 40px rgba(229, 9, 20, 0.4),
+        0 0 30px rgba(229, 9, 20, 0.3); /* Adiciona glow de cor vermelha */
+    filter: brightness(1.2); /* Aumenta brilho do logo */
+}
+
+h1 {
+    font-size: 3rem; /* Define tamanho da fonte como 3x o tamanho base */
+    margin-bottom: 1.5rem; /* Reduz espaço abaixo do título */
+    margin-top: 0; /* Remove margem superior */
+    font-weight: 400; /* Define peso da fonte (400 = normal) */
+}
+
+.content-center {
+    display: flex; /* Ativa layout flexível */
+    flex-direction: column; /* Organiza itens verticalmente */
+    align-items: center; /* Centraliza itens horizontalmente */
+    justify-content: center; /* Centraliza itens verticalmente */
+    width: 100%; /* Ocupa toda a largura */
+}
+
+ol {
+    display: flex; /* Ativa layout flexível */
+    flex-wrap: wrap; /* Permite que itens se quebrem para próxima linha */
+    justify-content: center; /* Centraliza itens horizontalmente */
+    gap: 2rem; /* Define espaçamento entre itens como 2rem */
+    list-style: none; /* Remove numeração da lista ordenada */
+    padding: 0; /* Remove padding padrão */
+    margin: 0; /* Remove margem padrão */
+}
+
+ol > li {
+    list-style: none; /* Remove numeração do item */
+    padding: 0; /* Remove padding padrão */
+    margin: 0; /* Remove margem padrão */
+}
+
+ol > li > ul {
+    display: flex; /* Ativa layout flexível */
+    list-style: none; /* Remove marcadores da lista não ordenada */
+    padding: 0; /* Remove padding padrão */
+    margin: 0; /* Remove margem padrão */
+}
+
+ol > li > ul > li {
+    list-style: none; /* Remove marcadores do item */
+    padding: 0; /* Remove padding padrão */
+    margin: 0; /* Remove margem padrão */
+}
+
+ul {
+    display: flex; /* Ativa layout flexível */
+    flex-wrap: wrap; /* Permite que itens se quebrem para próxima linha */
+    justify-content: center; /* Centraliza itens horizontalmente */
+    gap: 2rem; /* Define espaçamento entre itens como 2rem */
+    list-style: none; /* Remove marcadores da lista não ordenada */
+    padding: 0; /* Remove padding padrão */
+    margin: 0; /* Remove margem padrão */
+}
+
+.profile {
+    display: flex; /* Ativa layout flexível */
+    flex-direction: column; /* Organiza itens verticalmente (coluna) */
+    align-items: center; /* Centraliza itens horizontalmente */
+    text-decoration: none; /* Remove sublinhado dos links */
+    color: #fff; /* Define cor do texto como branco */
+    transition: transform 0.3s ease; /* Anima transformações em 0.3s */
+}
+
+.profile:hover {
+    transform: scale(1.1); /* Aumenta o tamanho para 110% ao passar o mouse */
+}
+
+.profile figure {
+    margin: 0; /* Remove margens externas */
+    display: flex; /* Ativa layout flexível */
+    flex-direction: column; /* Organiza itens verticalmente (coluna) */
+    align-items: center; /* Centraliza itens horizontalmente */
+}
+
+.profile img {
+    width: 150px; /* Define largura da imagem como 150px */
+    height: 150px; /* Define altura da imagem como 150px */
+    border-radius: 50%; /* Deixa a imagem redonda (círculo) */
+    object-fit: cover; /* Ajusta imagem para cobrir o espaço mantendo proporção */
+    border: 3px solid transparent; /* Adiciona borda transparente de 3px */
+    transition: border-color 0.3s ease; /* Anima mudanças de cor da borda em 0.3s */
+}
+
+.profiles li:nth-child(1) .profile:hover img {
+    border-color: var(--border-color-hover-1); /* Muda a borda usando variável (1º perfil) */
+}
+.profiles li:nth-child(2) .profile:hover img {
+    border-color: var(--border-color-hover-2); /* Muda a borda usando variável (2º perfil) */
+}
+
+.profile figcaption {
+    margin-top: 0.5rem; /* Adiciona espaço acima do texto (legenda) */
+    font-size: 1.2rem; /* Define tamanho da fonte como 1.2x o tamanho base */
+    font-weight: 300; /* Define peso da fonte (300 = leve) */
+    color: var(--text-color); /* Muda a cor do texto conforme o tema */
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) { /* Para dispositivos móveis pequenos (até 480px) */
+    main {
+        padding: 10px; /* Reduz espaçamento interno para telas muito pequenas */
+    }
+    h1 {
+        font-size: 1.5rem; /* Reduz tamanho do título para telas muito pequenas */
+        margin-bottom: 1rem; /* Reduz margem inferior */
+    }
+    .profile img {
+        width: 100px; /* Reduz largura da imagem para 100px em telas muito pequenas */
+        height: 100px; /* Reduz altura da imagem para 100px em telas muito pequenas */
+    }
+    ul {
+        gap: 0.5rem; /* Reduz o espaçamento entre itens para 0.5rem em telas muito pequenas */
+    }
+    .profile figcaption {
+        font-size: 1rem; /* Reduz tamanho da fonte da legenda */
+    }
+}
+
+@media (max-width: 768px) { /* Para tablets e dispositivos móveis grandes (até 768px) */
+    h1 {
+        font-size: 2rem; /* Reduz tamanho do título para 2rem em telas menores */
+    }
+    .profile img {
+        width: 120px; /* Reduz largura da imagem para 120px em telas menores */
+        height: 120px; /* Reduz altura da imagem para 120px em telas menores */
+    }
+    ul {
+        gap: 1rem; /* Reduz o espaçamento entre itens para 1rem em telas menores */
+    }
+}
+
+@media (max-width: 992px) { /* Para tablets grandes (até 992px) */
+    .profile img {
+        width: 130px; /* Define largura da imagem para 130px em tablets grandes */
+        height: 130px; /* Define altura da imagem para 130px em tablets grandes */
+    }
+    ul {
+        gap: 1.5rem; /* Define espaçamento entre itens para 1.5rem em tablets grandes */
+    }
+}
+
+@media (min-width: 1201px) { /* Para desktops grandes (acima de 1200px) */
+    .profile img {
+        width: 180px; /* Aumenta largura da imagem para 180px em desktops grandes */
+        height: 180px; /* Aumenta altura da imagem para 180px em desktops grandes */
+    }
+    ul {
+        gap: 2.5rem; /* Aumenta espaçamento entre itens para 2.5rem em desktops grandes */
+    }
+    h1 {
+        font-size: 3.5rem; /* Aumenta tamanho do título para desktops grandes */
+    }
+}
+
+/* Estilos do botão de alternância de tema */
+.theme-toggle {
+    position: fixed; /* Posição fixa na viewport */
+    top: 20px; /* 20px do topo */
+    right: 20px; /* 20px da direita */
+    background: var(--text-color); /* Fundo com cor do texto */
+    color: var(--bg-color); /* Texto com cor do fundo */
+    border: none; /* Remove borda padrão */
+    border-radius: 50%; /* Circular */
+    width: 60px; /* Largura de 60px */
+    height: 60px; /* Altura de 60px */
+    font-size: 1.8rem; /* Tamanho da fonte grande */
+    cursor: pointer; /* Cursor de clique */
+    display: flex; /* Layout flexível */
+    align-items: center; /* Centro vertical */
+    justify-content: center; /* Centro horizontal */
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Animação com efeito elástico */
+    z-index: 1000; /* Fica acima de tudo */
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.3),
+        0 15px 35px rgba(0, 0, 0, 0.2),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.2); /* Sombra 3D com inset */
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg); /* Perspectiva 3D */
+    font-weight: bold; /* Texto mais bold */
+}
+
+.theme-toggle:hover {
+    transform: 
+        perspective(1000px) 
+        rotateY(15deg) 
+        rotateX(-10deg)
+        scale(1.15)
+        translateZ(20px); /* Rotação 3D e elevação */
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(229, 9, 20, 0.2); /* Sombra 3D ampliada com glow */
+}
+
+.theme-toggle:active {
+    transform: 
+        perspective(1000px) 
+        rotateY(5deg) 
+        rotateX(-5deg)
+        scale(0.95)
+        translateZ(5px); /* Efeito de prensagem 3D */
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.3),
+        inset 0 -1px 3px rgba(0, 0, 0, 0.4); /* Sombra reduzida no clique */
+}

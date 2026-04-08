@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="video-bg">
+        <iframe class="video-bg__iframe" src="https://www.youtube.com/embed/GV3HUDMQ-F8?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=GV3HUDMQ-F8" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+        <div class="video-overlay"></div>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar modo claro/escuro" title="Alternar tema">
+        🌙
+    </button>
+    <main>
+        <div class="netflix-logo">N</div>
+        <div class="content-center">
+            <h1>Quem está assistindo?</h1>
+            <section aria-label="Perfis disponíveis">
+            <nav class="profiles">
+                <ul>
+                    <li>
+                        <a href="catalogo/catalogo.html" class="profile">
+                                <figure>
+                                    <img src="/Assets/Perfil-1.jpg" alt="Um close-up do Bob Esponja com um sorriso malicioso e olhar presunçoso, vestindo seu chapéu de trabalho, em uma imagem que se tornou um meme clássico da internet">
+                                    <figcaption>Molho de Tomate</figcaption>
+                                </figure>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="catalogo/catalogo.html" class="profile">
+                                <figure>
+                                    <img src="/Assets/Perfil-2.jpg" alt="Uma edição cômica da personagem Anais Watterson careca, com expressão de tédio e um laço rosa no topo da cabeça, seguindo o estilo de meme">
+                                    <figcaption>Detergente</figcaption>
+                                </figure>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
